@@ -613,3 +613,11 @@
 - GA4 account378657081/property546102049/stream15284733349 的 Web 数据流确认域名和 tag `G-PTMY8DNK37` 与源码一致。Organic Search 目标着陆近 28 天 141 会话/130 活跃/122 新/27秒，前 28 天119/109/109/48秒；近 7 天22/21/18/33秒，前7天21/19/16/30秒；严格90天260/235/231/37秒。关键事件仍未定义核实，不以0或短停留判失败；GSC Google搜索与 GA 全搜索引擎会话不要求相等。
 - `python3 -B scripts/verify_site.py` 8项发布回归通过：metadata、原索引策略、站内链接/锚点、20 URL sitemap集合、FAQ7条同源、版本历史、codes/计时逻辑不变、图片和外链安全。该回归固定 8ee4480 发布基线及 1.3.0 内容，未来真正日更后应审阅并更新对应断言，不把合法日更误报为本轮越界。Node syntax/diff 检查通过；1280桌面和390手机无页面横向溢出，11个其他受影响页手机布局也通过；本地timer 60min/Start/Pause功能通过。
 - 当前发布结果、SHA、生产证据和完整数据见独立报告 `/Users/zhaobingkun/Documents/Codex/2026-10-20/commit-sha-push-users-zhaobingkun-codex/outputs/seo/2026-10-22/taskbarheroatlas.com-SEO优化报告.md`。本轮是版本维护叠加SEO，并非单变量A/B；发布后10/29、11/05、11/19复盘，不因单日波动反复改同页。手机首屏既有侧栏较长是后续UX候选，未擅改全局布局；原日更继续。
+
+## 2026-12-03：November service notices 与 December plan 同步
+
+- 读取 `agents.md`、项目 `memory.md` 与自动化记忆后检查工作区；`main` 工作区干净且与 `origin/main` 一致，基线为 `e048f2086ebf23fdbc702f6dcce34c96dc909599`。
+- 复查官方 Steam Community 英文公告源 `https://steamcommunity.com/app/3678970/announcements/?l=english`。自上次检查新增并核实：11/8 `[Emergency Notice] Server Outage (Resolved)`（429 连接问题已解决）；11/11 `[Notice] Task Bar Hero – Personal Data Breach Notification`（第三方服务器服务漏洞暴露有限账号/设备元数据，官方称漏洞已修复并封堵访问）；11/23 `Upcoming December Update Details`（Chat/Guilds、Shining Rift、2 个新地城、Cube 连续 Synthesis/Alchemy/Corrosion 计划）；11/24 `Steam Awards 2026 — Nominate TBH!`（提名窗口已于 11/30 18:00 UTC 结束）。当前最新已发布客户端仍为 Ver 1.3.2，Ver 1.3.0 仍是 Relic/Halloween/Plaguelands/EXP Runes 内容基线。
+- 新增可索引 `/updates/december-update/` 与 `/updates/data-breach-notice/`，各自具备唯一 title/meta/canonical/H1、Article + FAQ JSON-LD、官方直链、FAQ 和相关内链；更新 `/updates/` 记录四条公告，更新首页、共享侧栏、Plaguelands 页与已结束 Halloween 页的当前检查语境。Steam Awards 只在更新中心记录，不单独建 SEO 页；没有把计划内容写成已上线版本，也没有从安全公告推导未声明的账号、密码、支付或数据损失结论。
+- sitemap 从 21 增至 23 个可索引入口；首页/updates/Halloween/Plaguelands 的 `dateModified` 或 `lastmod` 与本次检查同步到 `2026-12-03`。当前树静态验收通过：37 HTML（23 indexable、14 intentional noindex）、35 个 JSON-LD 可解析、918 个站内/资源目标、23 个 sitemap 目标均存在且无 noindex 目标，`xmllint --noout sitemap.xml` 与 `git diff --check` 通过。
+- `scripts/verify_site.py` 仍固定在历史 8ee44801 基线，因既有 Halloween/codes/sitemap 演进而报 stale-baseline error/fail；未修改该回归脚本，使用当前树独立检查作为本轮发布门槛。
